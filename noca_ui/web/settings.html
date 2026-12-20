@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Settings · NOCA UI</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body class="page">
+<form id="settings" autocomplete="off">
+  <header><a id="back" href="/">← Back to the chat</a><h1>Settings</h1></header>
+
+  <fieldset id="all" disabled>
+  <section>
+    <h2>Model</h2>
+    <p>Any server with an OpenAI-compatible chat API. A change applies from the next reply, also in a running chat.</p>
+    <label for="model_url">Model address</label>
+    <input id="model_url" type="url" required spellcheck="false" aria-describedby="url-note">
+    <small id="url-note">As seen from the computer that runs NOCA. It usually ends in /v1.</small>
+    <label for="model_key">API key</label>
+    <div class="row"><input id="model_key" type="password" autocomplete="new-password"><button id="forget-key" type="button" hidden>Remove key</button></div>
+    <small id="key-note"></small>
+    <label for="model_name">Model</label>
+    <div class="row"><input id="model_name" list="models" spellcheck="false" required><button id="find" type="button">List models</button></div>
+    <datalist id="models"></datalist>
+    <small id="find-note" role="status"></small>
+    <label for="reasoning_effort">Thinking</label>
+    <select id="reasoning_effort">
+      <option value="">As NOCA is set up</option><option value="low">Low</option><option value="medium">Medium</option><option value="high">High</option>
+      <option value="omit">Do not send this option</option>
+    </select>
+    <small>More thinking is slower. Choose “Do not send” if the model server refuses the option.</small>
+    <label for="model_label">Name shown in the page</label>
+    <input id="model_label" maxlength="60" placeholder="Same as the model">
+    <div class="row"><button id="test" type="button">Test this model</button><span id="test-note" role="status"></span></div>
+  </section>
+
+  <section>
+    <h2>Chats</h2>
+    <label for="default_mode">Permission for new chats</label>
+    <select id="default_mode">
+      <option value="careful">Ask before clicks, typing and commands</option><option value="all">Ask before every step</option><option value="none">Never ask</option>
+    </select>
+    <label for="rules">Standing instructions</label>
+    <textarea id="rules" rows="6" maxlength="4000"></textarea>
+    <small>Added to every request. The model can still ignore them, so they do not replace the permission above.</small>
+    <label for="ideas">Example requests</label>
+    <textarea id="ideas" rows="4"></textarea>
+    <small>One per line, up to 8. They appear in a new chat.</small>
+    <div id="cleared-row" class="row" hidden><button id="restore" type="button">Show cleared chats again</button><span id="restore-note" role="status"></span></div>
+  </section>
+
+  <section>
+    <h2>Connections</h2>
+    <label for="sandbox">NOCA sandbox</label>
+    <input id="sandbox" required spellcheck="false">
+    <label for="vm_ssh">VM for ssh</label>
+    <input id="vm_ssh" required spellcheck="false">
+    <small>For example noca@192.168.1.50, or a name from ~/.ssh/config. It must work without a password.</small>
+    <label for="files_dir">Folder in the VM for finished files</label>
+    <input id="files_dir" required spellcheck="false">
+    <label for="desktop_url">Desktop address</label>
+    <input id="desktop_url" type="url" required spellcheck="false">
+    <small>The VM's noVNC, as seen from your browser. Use a different host name than this page, such as localhost.</small>
+    <label for="vnc_password">Desktop password</label>
+    <input id="vnc_password" type="password" autocomplete="new-password">
+    <small id="vnc-note"></small>
+  </section>
+
+  </fieldset>
+  <footer><button id="save" class="yes" disabled>Save</button><span id="note" role="status">Loading…</span></footer>
+</form>
+<script src="/settings.js"></script>
+</body>
+</html>

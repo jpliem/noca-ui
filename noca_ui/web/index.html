@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>NOCA UI</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<nav id="nav" aria-label="Chats">
+  <div class="brand">NOCA UI <span id="model"></span></div>
+  <button id="new" type="button">New chat</button>
+  <ul id="threads"></ul>
+  <p id="cleared" role="status" hidden><span></span><button type="button">Undo</button></p>
+  <button id="clear-all" type="button" class="plain" hidden>Clear ended chats</button>
+  <a id="to-settings" href="/settings">Settings</a>
+</nav>
+<main>
+  <header id="top">
+    <button id="menu" type="button" aria-controls="nav" aria-expanded="false">Chats</button>
+    <div><h1 id="title">New chat</h1><p id="state" role="status"></p></div>
+    <button id="resume" type="button" class="yes" hidden>Continue</button>
+    <button id="clear" type="button" title="Take this chat off the list. Its files are kept." hidden>Clear chat</button>
+    <button id="stop" type="button" hidden>Stop</button>
+  </header>
+  <div id="log" tabindex="0" aria-label="Conversation">
+    <section id="empty">
+      <h2>What should the agent do?</h2>
+      <p>It works in the VM's browser, desktop and terminal. You can watch every step in the VM desktop.</p>
+      <div id="ideas"></div>
+    </section>
+    <div id="parts"></div>
+    <section id="now" aria-label="What the agent does now" hidden></section>
+  </div>
+  <section id="ask" aria-label="The agent needs you" hidden></section>
+  <form id="compose">
+    <p id="problem" role="alert" hidden></p>
+    <p id="other" hidden><span></span><button type="button">Open it</button></p>
+    <textarea id="text" rows="2" maxlength="8000" aria-label="Message" aria-describedby="hint"></textarea>
+    <div class="row">
+      <select id="mode" aria-label="Permission">
+        <option value="careful">Ask before clicks, typing and commands</option>
+        <option value="all">Ask before every step</option>
+        <option value="none">Never ask</option>
+      </select>
+      <span id="hint"></span>
+      <button id="send" class="yes">Send</button>
+    </div>
+  </form>
+</main>
+<aside aria-label="Desktop and files">
+  <header>
+    <h2>VM desktop</h2><span id="link" role="status"></span>
+    <button id="redraw" type="button" title="Use this if the desktop says it failed to connect">Reconnect</button>
+    <label><input id="marks" type="checkbox"> Outline everything clickable</label>
+  </header>
+  <div id="stage">
+    <iframe id="desktop" title="Live desktop, view only"></iframe>
+    <svg id="overlay" viewBox="0 0 1920 1080" aria-hidden="true">
+      <g id="all"></g>
+      <g id="target" hidden><rect class="shade"/><rect class="frame"/><g id="tag"><rect rx="4"/><text></text></g></g>
+      <g id="pointer" hidden><path d="M0 0 L0 34 L8.5 26.5 L14 39 L20 36.4 L14.6 24.2 L26 24 Z"/></g>
+    </svg>
+  </div>
+  <p id="caption" aria-live="polite"></p>
+  <section id="files"><h2>Finished files</h2><div id="cards"></div></section>
+</aside>
+<dialog id="preview" aria-labelledby="preview-name"><header><h2 id="preview-name"></h2><a download>Download</a><button type="button">Close</button></header><p role="status"></p><iframe title="File preview"></iframe></dialog>
+<script src="/app.js"></script>
+</body>
+</html>
