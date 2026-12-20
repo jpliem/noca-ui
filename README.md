@@ -101,6 +101,18 @@ NOCA only saves a reply when it's complete. The tap sits between NOCA and your m
 - "Clear chat" only takes the chat off the list. NOCA can't delete one task yet, so its records and files stay.
 - It reads NOCA's task database directly, so a new NOCA version can break it.
 
+## Upcoming
+
+Not built yet, and no dates:
+
+- [ ] More than one VM. NOCA runs one task per agent and VM, so a few pairs can work at the same time. You pick a desktop for each chat, or the UI picks a free one.
+- [ ] One page with all the desktops live, so you see which one needs you.
+- [ ] Test `setup.sh` on a fresh NOCA install.
+- [ ] Try more models than Qwen.
+- [ ] Delete a chat for real, once NOCA can delete a task.
+
+Want something else? Open an issue.
+
 ## Want to change something?
 
 ```bash
